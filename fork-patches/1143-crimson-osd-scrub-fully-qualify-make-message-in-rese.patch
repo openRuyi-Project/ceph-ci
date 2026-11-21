@@ -1,4 +1,4 @@
-From 533decd618d9f1a5163b140a84285b046ca607a1 Mon Sep 17 00:00:00 2001
+From f8dd154ca88a96332515e26ac3568e4428a20a81 Mon Sep 17 00:00:00 2001
 From: Sun Yuechi <sunyuechi@iscas.ac.cn>
 Date: Sat, 21 Nov 2026 02:27:20 -0800
 Subject: [PATCH] crimson/osd/scrub: Fully qualify make_message in reservation
@@ -11,6 +11,7 @@ finds it alongside crimson::make_message, making the call ambiguous.
 Qualify with crimson::, whose MURef result is what MessageURef and
 send_to_osd() expect.
 
+Fixes: https://tracker.ceph.com/issues/83401
 Signed-off-by: Sun Yuechi <sunyuechi@iscas.ac.cn>
 ---
  src/crimson/osd/scrub/scrub_machine.cc      | 6 +++---
