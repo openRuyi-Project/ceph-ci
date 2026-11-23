@@ -58,12 +58,6 @@ TREE_PATCHES=(
     # https://github.com/ceph/ceph/pull/70211
     1140-src-common-optimize-Zvbc-CRC32C-for-riscv64.patch
 
-    # https://github.com/ceph/ceph/pull/72237
-    1141-test-shrink-benchmark-iterations-under-any-sanitizer.patch
-
-    # https://github.com/ceph/ceph/pull/74101
-    1142-mds-fully-qualify-make_message-in-mdcache.patch
-
     # todo
     1143-crimson-osd-scrub-fully-qualify-make-message-in-rese.patch
 
