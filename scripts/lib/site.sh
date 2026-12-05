@@ -10,6 +10,11 @@
 # 2005.
 TEMP_OBS_PROJECT="${TEMP_OBS_PROJECT:-}"
 TEMP_OBS_REPO_URL="${TEMP_OBS_REPO_URL:-https://repo.build.openruyi.cn/${TEMP_OBS_PROJECT//:/:\/}/riscv64/}"
+# Optional dnf includepkgs filter for that repo. A per-package rebuild project
+# can also carry stale inherited builds that then shadow the stock repos at
+# priority=1; restricting the repo to the packages actually rebuilt there keeps
+# everything else on the stock repos. Empty = the whole project.
+TEMP_OBS_INCLUDEPKGS="${TEMP_OBS_INCLUDEPKGS:-}"
 
 # Proxy for github and the other external hosts the build fetches from. Site-specific,
 # so no default: unset = direct. Probed against a git smart-http endpoint, since a
@@ -67,7 +72,7 @@ ci_require_temp_obs() {
 # ci_temp_obs_desc: one-line description of the temp-repo setting for a run banner.
 ci_temp_obs_desc() {
     if [ "${TEMP_OBS_REPO}" = 1 ]; then
-        echo "deps prefer ${TEMP_OBS_PROJECT}"
+        echo "deps prefer ${TEMP_OBS_PROJECT}${TEMP_OBS_INCLUDEPKGS:+ (only ${TEMP_OBS_INCLUDEPKGS})}"
     else
         echo "stock openRuyi repos only"
     fi
@@ -77,7 +82,7 @@ ci_temp_obs_desc() {
 # setting, so toggling it or changing the project rebuilds the image.
 ci_temp_obs_fingerprint() {
     if [ "${TEMP_OBS_REPO}" = 1 ]; then
-        echo "tempobs:${TEMP_OBS_PROJECT}"
+        echo "tempobs:${TEMP_OBS_PROJECT}${TEMP_OBS_INCLUDEPKGS:+:include=${TEMP_OBS_INCLUDEPKGS}}"
     else
         echo "tempobs:0"
     fi
@@ -87,6 +92,10 @@ ci_temp_obs_fingerprint() {
 # drivers put it in the deps container's /deps-meta. OBS RPMs are unsigned
 # (gpgcheck=0), and an unreachable project must not break CI (skip_if_unavailable=1).
 ci_write_temp_obs_repo() {
+    local includepkgs=""
+    if [ -n "${TEMP_OBS_INCLUDEPKGS}" ]; then
+        includepkgs="includepkgs=${TEMP_OBS_INCLUDEPKGS}"
+    fi
     cat > "$1" <<REPO
 [ceph-ci-temp-obs]
 name=${TEMP_OBS_PROJECT:?} (riscv64)
@@ -95,5 +104,6 @@ enabled=1
 gpgcheck=0
 priority=1
 skip_if_unavailable=1
+${includepkgs}
 REPO
 }

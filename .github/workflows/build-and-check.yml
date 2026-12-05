@@ -103,6 +103,9 @@ jobs:
       # Which OBS project that is: site-specific, so a repository variable rather than
       # a default in the tree. Unset with TEMP_OBS_REPO=1 is an error the driver reports.
       TEMP_OBS_PROJECT: ${{ vars.CI_TEMP_OBS_PROJECT }}
+      # Optional dnf includepkgs filter for that project (e.g. python3*,python-pip*
+      # when it is a per-package rebuild project whose inherited builds are stale).
+      TEMP_OBS_INCLUDEPKGS: ${{ vars.CI_TEMP_OBS_INCLUDEPKGS }}
       # Proxy this site reaches github through. Unset = the runner has direct external
       # network and no probe is attempted.
       CI_PROXY_PROBE: ${{ vars.CI_PROXY_PROBE }}

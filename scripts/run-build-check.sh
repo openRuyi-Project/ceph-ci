@@ -22,6 +22,9 @@
 #                 Tracked in the image fingerprint, so toggling rebuilds the image.
 #   TEMP_OBS_PROJECT  the OBS project TEMP_OBS_REPO=1 layers in. Site-specific, so
 #                 it has no default; TEMP_OBS_REPO=1 without it is an error.
+#   TEMP_OBS_INCLUDEPKGS  optional dnf includepkgs filter for that repo (e.g.
+#                 'python3*,python-pip*'), for projects that also carry stale
+#                 inherited builds; empty = the whole project.
 #   CONTAINER_ENGINE   podman (default) or docker
 #   GIT_PROXY     proxy for external network; unset = auto-detect via CI_PROXY_PROBE
 #                 (abort if it never reaches github); 'direct' forces no proxy
@@ -247,7 +250,8 @@ else
         if [ "${name%.in}" != "${name}" ]; then
             rendered="$(mktemp "${TMPDIR:-/tmp}/ceph-ci-patch.XXXXXX")"
             sed -e "s|@TEMP_OBS_PROJECT@|${TEMP_OBS_PROJECT}|g" \
-                -e "s|@TEMP_OBS_REPO_URL@|${TEMP_OBS_REPO_URL}|g" "${patch_file}" > "${rendered}"
+                -e "s|@TEMP_OBS_REPO_URL@|${TEMP_OBS_REPO_URL}|g" \
+                -e "s|@TEMP_OBS_INCLUDEPKGS@|${TEMP_OBS_INCLUDEPKGS:-*}|g" "${patch_file}" > "${rendered}"
             patch_file="${rendered}"
         fi
         # --index is required: without it --check runs against the worktree, where a

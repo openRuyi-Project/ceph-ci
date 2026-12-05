@@ -65,6 +65,7 @@ variables (Settings → Secrets and variables → Actions → Variables):
 |------|---------------|
 | where the runner keeps its buckets — **required** | `CI_WORKDIR`. The workflow fails on the first step if it is unset, rather than defaulting to a path the runner wipes between jobs. |
 | an extra OBS project layered over the stock repos (dnf `priority=1`), for packages openRuyi does not carry yet — optional | `CI_TEMP_OBS_PROJECT`, reaching the drivers as `TEMP_OBS_PROJECT`. Unset means `TEMP_OBS_REPO=0` (the default): build against the stock repos only. The build-check path renders fork patch `2005-…` from this value, so there is nothing to keep in step by hand. |
+| restrict which packages that project supplies (dnf `includepkgs`) — optional | `CI_TEMP_OBS_INCLUDEPKGS`, reaching the drivers as `TEMP_OBS_INCLUDEPKGS`. Needed when the project is a per-package rebuild experiment that also carries stale inherited builds at `priority=1`; e.g. `python3*,python-pip*,prometheus*`. Unset means the whole project. |
 | the proxy the runner reaches github through — optional | `CI_PROXY_PROBE`. Unset means the runner has direct external network and no probe is attempted. |
 | which self-hosted boards exist | the `runner` input's `options` list in [`.github/workflows/build-and-check.yml`](./.github/workflows/build-and-check.yml) — replace with your own runner labels. |
 

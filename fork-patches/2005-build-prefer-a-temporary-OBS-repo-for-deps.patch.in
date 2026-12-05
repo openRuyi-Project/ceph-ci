@@ -5,14 +5,14 @@ Subject: [PATCH] build: prefer a temporary OBS repo for deps
 
 Signed-off-by: Sun Yuechi <sunyuechi@iscas.ac.cn>
 ---
- src/script/buildcontainer-setup.sh | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ src/script/buildcontainer-setup.sh | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/src/script/buildcontainer-setup.sh b/src/script/buildcontainer-setup.sh
 index 930131f52af..464dad578f2 100644
 --- a/src/script/buildcontainer-setup.sh
 +++ b/src/script/buildcontainer-setup.sh
-@@ -43,6 +43,20 @@ case "${CEPH_BASE_BRANCH}~${DISTRO_KIND}" in
+@@ -43,6 +43,21 @@ case "${CEPH_BASE_BRANCH}~${DISTRO_KIND}" in
      ;;
      # openRuyi's minimal image lacks tar/gzip needed to unpack build tarballs
      *~*openruyi*)
@@ -29,6 +29,7 @@ index 930131f52af..464dad578f2 100644
 +gpgcheck=0
 +priority=1
 +skip_if_unavailable=1
++includepkgs=@TEMP_OBS_INCLUDEPKGS@
 +REPO
          dnf install -y tar gzip /usr/bin/{rpmbuild,wget,curl}
          install_container_deps

@@ -25,6 +25,8 @@
 #                 packages it publishes win; 0 (default) = stock openRuyi repos only
 #   TEMP_OBS_PROJECT  the OBS project TEMP_OBS_REPO=1 adds. Site-specific, so it has
 #                 no default; TEMP_OBS_REPO=1 without it is an error.
+#   TEMP_OBS_INCLUDEPKGS  optional dnf includepkgs filter for that repo; empty =
+#                 the whole project (see scripts/lib/site.sh).
 #   REBUILD_DEPS  1 to refresh the cached deps image in place (picks up rolling
 #                 openRuyi updates; commits only if the package set changed). Default
 #                 0 reuses it while its fingerprint holds.
