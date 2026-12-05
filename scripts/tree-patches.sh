@@ -63,6 +63,9 @@ TREE_PATCHES=(
     # todo
     1143-crimson-osd-scrub-fully-qualify-make-message-in-rese.patch
 
+	# https://github.com/ceph/ceph/pull/74877
+    1151-test-librbd-migration-add-SAN-to-the-mock-HttpClient-cert.patch
+
     # -- 2xxx: openRuyi downstream, not for upstream --
     # bump pylint 2.6.0 -> 2.17.7 for py3.13 / wrapt compat
     2001-monitoring-ceph-mixin-bump-pylint.patch
