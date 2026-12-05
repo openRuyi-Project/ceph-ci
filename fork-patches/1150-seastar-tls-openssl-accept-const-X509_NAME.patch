@@ -1,0 +1,29 @@
+From e2b0882376ece30be34d639c4d0a092f42e414c5 Mon Sep 17 00:00:00 2001
+From: Avi Kivity <avi@scylladb.com>
+Date: Mon, 9 Nov 2026 16:27:46 +0200
+Subject: [PATCH] tls: openssl: accept const X509_NAME in get_dn_string()
+
+OpenSSL 4 changed X509_get_subject_name() and X509_get_issuer_name()
+to return const X509_NAME*, which no longer converts implicitly to the
+non-const parameter of get_dn_string(). Make the parameter const;
+X509_NAME_print_ex() has accepted a const X509_NAME* since OpenSSL 1.1.0,
+so this keeps building with older versions too.
+
+Cherry-picked from seastar commit e2b0882376ece30be34d639c4d0a092f42e414c5.
+---
+ src/net/tls_openssl.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/net/tls_openssl.cc b/src/net/tls_openssl.cc
+index f9112a3b..819b649d 100644
+--- a/src/net/tls_openssl.cc
++++ b/src/net/tls_openssl.cc
+@@ -2008,7 +2008,7 @@ class openssl_session : public enable_shared_from_this<openssl_session>, public
+         return ssl_ctx;
+     }
+
+-    static std::optional<sstring> get_dn_string(X509_NAME* name) {
++    static std::optional<sstring> get_dn_string(const X509_NAME* name) {
+         auto out = bio_ptr(BIO_new(BIO_s_mem()));
+         unsigned long flags = ASN1_STRFLGS_RFC2253 | XN_FLAG_SEP_COMMA_PLUS | XN_FLAG_FN_SN | XN_FLAG_DUMP_UNKNOWN_FIELDS;
+         if (-1 == X509_NAME_print_ex(out.get(), name, 0, flags)) {

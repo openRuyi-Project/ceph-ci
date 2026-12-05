@@ -3,6 +3,8 @@
 # TEMP_OBS_REPO to be set by the caller. Patches apply in listed order; comment a line
 # out to skip it, an already-present one is auto-skipped. Numbering: 1xxx =
 # upstream-bound (comment links the PR), 2xxx = openRuyi downstream.
+# TREE_PATCHES are diffs inside the ceph tree; SUBMODULE_PATCHES are applied
+# inside a submodule checkout after ci_submodule_sync (see the bottom).
 TREE_PATCHES=(
     # -- 1xxx: upstream-bound --
     # https://github.com/ceph/ceph/pull/69519
@@ -81,3 +83,14 @@ TREE_PATCHES=(
 if [ "${TEMP_OBS_REPO}" = 1 ]; then
     TREE_PATCHES+=(2005-build-prefer-a-temporary-OBS-repo-for-deps.patch.in)
 fi
+
+# Patches against a submodule checkout, applied after ci_submodule_sync so the
+# sync cannot wipe them. Format: <path under the ceph tree>:<patch in fork-patches/>.
+# A patch that only bumps a submodule gitlink belongs in TREE_PATCHES; these are
+# fixes inside the submodule that the pinned commit does not have yet.
+# shellcheck disable=SC2034  # read by run-build-check.sh after sourcing this file
+SUBMODULE_PATCHES=(
+    # OpenSSL 4 returns const X509_NAME* from X509_get_subject_name()/_issuer_name();
+    # upstream seastar e2b0882376, not in the pinned src/seastar.
+    src/seastar:1150-seastar-tls-openssl-accept-const-X509_NAME.patch
+)

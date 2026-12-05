@@ -274,6 +274,23 @@ else
     # the submodule worktree.
     echo "re-syncing submodules to the patched gitlinks"
     ci_submodule_sync "${CEPH_SRC}"
+
+    # SUBMODULE_PATCHES (tree-patches.sh): the fork patches above are ceph-tree
+    # diffs, but a submodule has its own index, so patch its checkout directly.
+    # Applied after the sync, which would otherwise reset the worktree to the gitlink.
+    for entry in "${SUBMODULE_PATCHES[@]}"; do
+        subdir="${entry%%:*}"
+        name="${entry#*:}"
+        patch_file="${REPO_ROOT}/fork-patches/${name}"
+        [ -e "${patch_file}" ] || { echo "ERROR: listed submodule patch not found: ${name}" >&2; exit 1; }
+        [ -d "${CEPH_SRC}/${subdir}" ] || { echo "ERROR: submodule not checked out: ${subdir}" >&2; exit 1; }
+        if git -C "${CEPH_SRC}/${subdir}" apply --reverse --check "${patch_file}" 2>/dev/null; then
+            echo "submodule patch already applied, skipping: ${name}"
+        else
+            echo "applying submodule patch ${name} to ${subdir}"
+            git -C "${CEPH_SRC}/${subdir}" apply "${patch_file}"
+        fi
+    done
 fi
 
 # ctest options from known-failures.json (scripts/lib/common.sh).
