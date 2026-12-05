@@ -79,6 +79,10 @@ TREE_PATCHES=(
     # raise LimitJobs per-job memory estimates under sanitizers; riscv64-only data,
     # stays local until verified on x86; depends on 1145
     2009-cmake-raise-LimitJobs-memory-estimates-for-sanitizer.patch
+
+    # asyncssh 2.9's Record metaclass breaks on Python 3.14 (PEP 649); the cephadm
+    # SSH tests added after 2026-11-29 need 2.24.1
+    2010-mgr-test-bump-asyncssh-for-Python-3.14.patch
 )
 # 2005: prefer the temporary OBS project (priority=1) for deps, falling back to the
 # stock repos. A .patch.in template: the driver substitutes TEMP_OBS_PROJECT /
